@@ -1,10 +1,8 @@
 import Activity from "../models/Activity.js";
-import { isMongoConnected } from "../config/mongo.js";
 
 // Save an activity entry in MongoDB.
+// Never throws: a logging failure shouldn't break the actual request.
 const logActivity = async (req, { action, postId, before = null, after = null }) => {
-  if (!isMongoConnected()) return;
-
   try {
     await Activity.create({
       action,

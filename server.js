@@ -7,7 +7,6 @@ import activity from "./routes/activity.js";
 import logger from "./middleware/logger.js";
 import errorHandler from "./middleware/error.js";
 import notFound from "./middleware/notFound.js";
-import { initPostgres } from "./config/postgres.js";
 import { connectMongo } from "./config/mongo.js";
 
 const port = process.env.PORT || 8000;
@@ -35,16 +34,14 @@ app.use("/api/activity", activity);
 app.use(notFound);
 app.use(errorHandler);
 
-// Connect to the databases first, then start the server
+// Connect to MongoDB first, then start the server
 const start = async () => {
   try {
-    await initPostgres();
+    await connectMongo();
   } catch (error) {
-    console.error(`Could not connect to PostgreSQL: ${error.message}`.red);
+    console.error(`Could not connect to MongoDB: ${error.message}`.red);
     process.exit(1);
   }
-
-  await connectMongo();
 
   app.listen(port, () => console.log(`Server is running on port ${port}`.green));
 };

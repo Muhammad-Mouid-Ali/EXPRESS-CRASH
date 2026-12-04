@@ -16,11 +16,12 @@
     <main class="container" style="grid-template-columns: 1fr">
       <section class="card">
         <h2>About</h2>
-        <p>An Express REST API using two databases:</p>
+        <p>An Express REST API using <strong>only MongoDB</strong> (branch <code>mongodb-only</code>):</p>
         <ul style="list-style: disc; padding-left: 20px">
-          <li><strong>PostgreSQL</strong> stores the posts (structured, relational data).</li>
-          <li><strong>MongoDB</strong> stores an activity log of every change (flexible documents).</li>
+          <li><strong>posts</strong> collection: the posts themselves (full CRUD with Mongoose).</li>
+          <li><strong>activities</strong> collection: an activity log of every change.</li>
         </ul>
+        <p>The <code>main</code> branch has the other version: posts in PostgreSQL, activity log in MongoDB.</p>
       </section>
     </main>
   </body>

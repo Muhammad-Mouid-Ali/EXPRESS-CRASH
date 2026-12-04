@@ -1,16 +1,5 @@
-# Optional: run both databases locally with `docker compose up -d`
+# Optional: run MongoDB locally with `docker compose up -d`
 services:
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: express_crash
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
   mongo:
     image: mongo:7
     ports:
@@ -19,5 +8,4 @@ services:
       - mongodata:/data/db
 
 volumes:
-  pgdata:
   mongodata:

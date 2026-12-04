@@ -4,6 +4,9 @@ const postMessage = document.querySelector("#post-message");
 const activityList = document.querySelector("#activity");
 const refreshActivityBtn = document.querySelector("#refresh-activity-btn");
 
+// MongoDB ids are long (24 characters), so show only the last 6 in the UI
+const shortId = (id) => String(id).slice(-6);
+
 // Same-origin requests, since Express serves this page too
 const API = "/api";
 
@@ -23,7 +26,7 @@ function showMessage(text, isError = false) {
   postMessage.className = isError ? "message error" : "message";
 }
 
-// ---------- Posts (PostgreSQL) ----------
+// ---------- Posts (MongoDB) ----------
 
 function renderPost(post) {
   const li = document.createElement("li");
@@ -31,7 +34,8 @@ function renderPost(post) {
 
   const id = document.createElement("span");
   id.className = "id";
-  id.textContent = `#${post.id}`;
+  id.textContent = `#${shortId(post.id)}`;
+  id.title = post.id; // full id on hover
 
   const title = document.createElement("span");
   title.className = "title";
@@ -88,7 +92,7 @@ async function editPost(post) {
       method: "PUT",
       body: JSON.stringify({ title }),
     });
-    showMessage(`Post #${post.id} updated.`);
+    showMessage(`Post #${shortId(post.id)} updated.`);
     refresh();
   } catch (error) {
     showMessage(`Error updating post: ${error.message}`, true);
@@ -96,11 +100,11 @@ async function editPost(post) {
 }
 
 async function deletePost(id) {
-  if (!confirm(`Delete post #${id}?`)) return;
+  if (!confirm(`Delete post #${shortId(id)}?`)) return;
 
   try {
     await request(`${API}/posts/${id}`, { method: "DELETE" });
-    showMessage(`Post #${id} deleted.`);
+    showMessage(`Post #${shortId(id)} deleted.`);
     refresh();
   } catch (error) {
     showMessage(`Error deleting post: ${error.message}`, true);
@@ -110,9 +114,9 @@ async function deletePost(id) {
 // ---------- Activity log (MongoDB) ----------
 
 function describe(entry) {
-  if (entry.action === "create") return `Created #${entry.postId}: "${entry.after.title}"`;
-  if (entry.action === "delete") return `Deleted #${entry.postId}: "${entry.before.title}"`;
-  return `Renamed #${entry.postId}: "${entry.before.title}" → "${entry.after.title}"`;
+  if (entry.action === "create") return `Created #${shortId(entry.postId)}: "${entry.after.title}"`;
+  if (entry.action === "delete") return `Deleted #${shortId(entry.postId)}: "${entry.before.title}"`;
+  return `Renamed #${shortId(entry.postId)}: "${entry.before.title}" → "${entry.after.title}"`;
 }
 
 async function showActivity() {
