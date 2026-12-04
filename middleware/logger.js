@@ -8,12 +8,10 @@ const logger = (req, res, next) => {
     DELETE: "red",
   };
 
-  const color = methodColors[req.method] || white;
+  const color = methodColors[req.method] || "white";
 
   console.log(
-    `${req.method} ${req.protocol}://${req.get("host")}${req.originalUrl}`[
-      color
-    ],
+    `${req.method} ${req.protocol}://${req.get("host")}${req.originalUrl}`[color],
   );
   next();
 };

@@ -1,14 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About</title>
-</head>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
 
-<body>
-    <h1>Welcome to about pge</h1>
-</body>
+  <body>
+    <nav>
+      <a href="/">Posts</a>
+      <a href="/about.html">About</a>
+    </nav>
 
+    <main class="container" style="grid-template-columns: 1fr">
+      <section class="card">
+        <h2>About</h2>
+        <p>An Express REST API using two databases:</p>
+        <ul style="list-style: disc; padding-left: 20px">
+          <li><strong>PostgreSQL</strong> stores the posts (structured, relational data).</li>
+          <li><strong>MongoDB</strong> stores an activity log of every change (flexible documents).</li>
+        </ul>
+      </section>
+    </main>
+  </body>
 </html>

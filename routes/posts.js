@@ -1,4 +1,4 @@
-import express, { raw } from "express";
+import express from "express";
 import {
   createPost,
   deletePost,
@@ -6,14 +6,8 @@ import {
   getPosts,
   updatePost,
 } from "../controllers/postController.js";
-const router = express.Router();
 
-// const logger = (req, res, next) => {
-//   console.log(
-//     `${req.method} ${req.protocol}://${req.get("host")}${req.originalUrl}`,
-//   );
-//   next();
-// };
+const router = express.Router();
 
 // Get all posts
 router.get("/", getPosts);
@@ -21,13 +15,13 @@ router.get("/", getPosts);
 // Get single post
 router.get("/:id", getPost);
 
-//create new posts
+// Create new post
 router.post("/", createPost);
 
-//update post
+// Update post
 router.put("/:id", updatePost);
 
-//delete post
+// Delete post
 router.delete("/:id", deletePost);
 
 export default router;
